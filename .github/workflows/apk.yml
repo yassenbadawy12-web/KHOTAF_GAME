@@ -18,6 +18,9 @@ jobs:
           cd khattaf-android
           curl -fsSL https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js -o app/src/main/assets/three.min.js
           sed -i 's#https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js#three.min.js#' app/src/main/assets/index.html
+          mkdir -p app/src/main/res/drawable
+          echo '<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108"><path android:fillColor="#10142B" android:pathData="M0,0h108v108h-108z"/><path android:strokeColor="#FF9F1C" android:strokeWidth="5" android:pathData="M54,18a7,7 0 1,1 -0.1,0z"/><path android:strokeColor="#FFF4E6" android:strokeWidth="7" android:strokeLineCap="round" android:pathData="M54,32L54,80M30,60Q32,80 54,80Q76,80 78,60"/><path android:fillColor="#FF9F1C" android:pathData="M23,66L29,48L39,62zM69,62L79,48L85,66z"/></vector>' > app/src/main/res/drawable/ic_hook.xml
+          sed -i 's#<application #<application android:icon="@drawable/ic_hook" #' app/src/main/AndroidManifest.xml
           gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
